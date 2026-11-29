@@ -13,6 +13,8 @@ import {
   type LugandaMovie,
 } from "./luganda-movies";
 import { GENRES, getAllCategories, getCategoryBySlug } from "./categories";
+import { searchLugandaCatalog } from "./luganda-search";
+import { dedupeAppend } from "./media-browsing";
 
 export type MediaKind = "movie" | "tv";
 export type MediaCardData = {
@@ -397,9 +399,24 @@ export const getCategoryPage = validated((d) =>
   });
 
 export const searchMedia = validated((d) => z.object({ q: z.string().max(100) }).parse(d), async ({ data }) => {
-    if (!data.q.trim()) return [] as MediaCardData[];
-    const r = await tmdb("/search/multi", { query: data.q, include_adult: "false" });
-    return splitByVj(cards(r.results));
+    const query = data.q.trim();
+    if (!query) return [] as MediaCardData[];
+
+    // Local fuzzy matches supply corrected title/year/VJ searches that TMDB alone cannot make.
+    const localMatches = searchLugandaCatalog(query, 24);
+    const uniqueEntries = [...new Map(
+      localMatches.map(({ movie }) => [catalogKey(movie), movie] as const),
+    ).values()].slice(0, 12);
+    const [remote, localIndex] = await Promise.all([
+      tmdb("/search/multi", { query, include_adult: "false" }),
+      resolveEntries(uniqueEntries),
+    ]);
+    const translated = dedupeAppend([], localMatches.flatMap(({ movie }) => {
+      const found = localIndex.get(catalogKey(movie));
+      return found ? [{ ...found, lugandaVj: movie.vj }] : [];
+    }));
+    const remoteCards = splitByVj(cards(remote.results));
+    return [...translated, ...dedupeAppend(translated, remoteCards)];
   });
 
 export const getDetail = validated((d) => z.object({ kind: z.enum(["movie", "tv"]), id: z.number().int().positive() }).parse(d), async ({ data }): Promise<MediaDetail> => {

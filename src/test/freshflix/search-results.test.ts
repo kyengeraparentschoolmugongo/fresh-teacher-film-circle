@@ -34,6 +34,17 @@ describe("Search result categories", () => {
     expect(groups[1]?.items).toEqual([]);
   });
 
+  it("puts the requested VJ in a separate group without duplicating releases", () => {
+    const base = movie(6, "Dr. Dolittle 2", "2001");
+    const groups = searchResultGroups([
+      { ...base, lugandaVj: "VJ Emmy" },
+      { ...base, id: 7, title: "Avengers: Endgame", year: "2019", lugandaVj: "VJ Junior" },
+      movie(8, "No catalog match", "2026"),
+    ], "VJ Emmy");
+    expect(groups.map(group => group.title)).toEqual(["Translated by VJ Emmy", "Translated movies", "Untranslated movies & trailers"]);
+    expect(groups.map(group => group.items.map(item => item.id))).toEqual([[6], [7], [8]]);
+  });
+
   it("retains an empty translated category when there are no search matches", () => {
     expect(searchResultGroups([]).map(group => group.items)).toEqual([[], []]);
   });

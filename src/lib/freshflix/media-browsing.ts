@@ -36,12 +36,25 @@ function releaseTracker(initial: Release[] = []) {
 export type MediaRow = { title: string; items: MediaCardData[] };
 
 /** Match the card's translation badge, including titles with only one VJ. */
-export function searchResultGroups(items: MediaCardData[]): MediaRow[] {
+export function searchResultGroups(items: MediaCardData[], vjIntent?: string | null): MediaRow[] {
   const translated: MediaCardData[] = [];
   const other: MediaCardData[] = [];
   for (const item of items) {
     const available = item.kind === "movie" && getLugandaCardInfo(item.title, item.year, item.lugandaVj).translated;
     (available ? translated : other).push(item);
+  }
+  if (vjIntent) {
+    const wanted = vjSlug(baseVjName(vjIntent));
+    const byVj = translated.filter((item) => {
+      const info = getLugandaCardInfo(item.title, item.year, item.lugandaVj);
+      return info.vj ? vjSlug(baseVjName(info.vj)) === wanted : false;
+    });
+    const selected = new Set(byVj);
+    return [
+      { title: `Translated by ${vjIntent}`, items: byVj },
+      { title: "Translated movies", items: translated.filter((item) => !selected.has(item)) },
+      { title: "Untranslated movies & trailers", items: other },
+    ];
   }
   return [
     { title: "Translated movies", items: translated },

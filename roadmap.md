@@ -1,5 +1,7 @@
 # App import
 
+- [x] Add FreshFlix fuzzy local search, instant quick-search suggestions, recent/popular chips, and VJ-aware grouped results; verify desktop and mobile flows.
+
 - [ ] Add missing-trailer YouTube search and movie request choices with prefilled email/WhatsApp messages and phone calling; verify both flows.
 
 - [x] Replace destructive trailer timeout with a delayed YouTube helper while playback continues; verify slow loading, readiness, real errors, and mobile layout.
