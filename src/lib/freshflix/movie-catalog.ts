@@ -148,13 +148,15 @@ async function resolveLugandaBatch(entries: LugandaMovie[]): Promise<MediaCardDa
   return out;
 }
 
-// Resolve catalog entries with at most 6 upstream requests in flight. Only settled
+const RESOLVE_CONCURRENCY = 12;
+
+// Resolve catalog entries with at most RESOLVE_CONCURRENCY upstream requests in flight. Only settled
 // values are cached globally (never pending promises), so requests stay isolated.
 async function resolveEntries(entries: LugandaMovie[]): Promise<Map<string, MediaCardData>> {
   const out = new Map<string, MediaCardData>();
   const unique = [...new Map(entries.map((e) => [catalogKey(e), e])).values()];
-  for (let i = 0; i < unique.length; i += 6) {
-    const chunk = unique.slice(i, i + 6);
+  for (let i = 0; i < unique.length; i += RESOLVE_CONCURRENCY) {
+    const chunk = unique.slice(i, i + RESOLVE_CONCURRENCY);
     const resolved = await Promise.all(chunk.map(resolveOneLuganda));
     chunk.forEach((entry, j) => {
       const card = resolved[j];
@@ -294,10 +296,73 @@ function splitHomeRows(data: HomeData) {
   };
 }
 
-export const getHome = (async () => {
-  const data = await buildHome();
-  return { ...data, rows: splitHomeRows(data).priority };
-});
+async function heroTrailerFor(hero: MediaCardData | null): Promise<string | null> {
+  if (!hero) return null;
+  try {
+    const v = await tmdb(`/${hero.kind}/${hero.id}/videos`);
+    const vids: any[] = v.results ?? [];
+    return (vids.find((x) => x.site === "YouTube" && x.type === "Trailer") ?? vids.find((x) => x.site === "YouTube"))?.key ?? null;
+  } catch {
+    return null;
+  }
+}
+
+const priorityCache = new TtlCache<HomeData>(600_000, 2);
+
+/** First screen only: resolves the featured shelf, the first VJ shelves and Trending — not the whole catalog. */
+async function buildPriorityHome(): Promise<HomeData> {
+  const seed = rotationSeed();
+  const full = homeCache.get(String(seed));
+  if (full) return { ...full, rows: splitHomeRows(full).priority };
+  const cached = priorityCache.get(String(seed));
+  if (cached) return cached;
+  const vjs = listVjs();
+  const featuredEntries = getFeaturedLugandaCatalog(14, seed);
+  const vjPicks = vjs.map((vj) => ({ name: vj.name, entries: getRotatingVjPicks(vj.name, 12, seed) }));
+  const trendingCategory = getAllCategories().find((c) => c.title === "Trending now" && c.source.type === "tmdb-list");
+  const trendingSource = trendingCategory?.source.type === "tmdb-list" ? trendingCategory.source : null;
+  const trendingPromise = trendingSource
+    ? tmdb(trendingSource.path).catch(() => ({ results: [] }))
+    : Promise.resolve({ results: [] });
+  // Resolve VJ shelves in order until enough non-empty ones exist for the first screen.
+  const index = await resolveEntries([...featuredEntries, ...vjPicks.slice(0, PRIORITY_VJ_SHELVES).flatMap((v) => v.entries)]);
+  const fromCatalog = (entries: LugandaMovie[]) => {
+    const seen = new Set<string>();
+    return entries.flatMap((entry) => {
+      const found = index.get(catalogKey(entry));
+      if (!found) return [];
+      const card = { ...found, lugandaVj: entry.vj };
+      if (seen.has(releaseId(card))) return [];
+      seen.add(releaseId(card));
+      return [card];
+    });
+  };
+  const lugandaItems = rankByPopularity(fromCatalog(featuredEntries), seed);
+  const vjRows: HomeData["rows"] = [];
+  for (const vj of vjPicks) {
+    if (vjRows.length >= PRIORITY_VJ_SHELVES) break;
+    let items = fromCatalog(vj.entries);
+    if (!items.length) {
+      const extra = await resolveEntries(vj.entries);
+      for (const [k, v] of extra) index.set(k, v);
+      items = fromCatalog(vj.entries);
+    }
+    if (items.length) vjRows.push({ title: vj.name, items: rankByPopularity(items, seed + 1) });
+  }
+  const trendingRes = await trendingPromise;
+  const trending = cards(trendingRes?.results ?? [], trendingSource?.kind);
+  const rows = [
+    ...(lugandaItems.length ? [{ title: "Luganda Translated", items: lugandaItems }] : []),
+    ...vjRows,
+    ...(trending.length ? [{ title: "Trending now", items: trending }] : []),
+  ];
+  const hero = trending.find((m) => m.backdrop) ?? lugandaItems.find((m) => m.backdrop) ?? null;
+  const result = { hero, heroTrailer: await heroTrailerFor(hero), rows, vjs };
+  if (rows.length) priorityCache.set(String(seed), result);
+  return result;
+}
+
+export const getHome = (async () => buildPriorityHome());
 
 export const getHomeMore = (async () => {
   const data = await buildHome();
