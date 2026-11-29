@@ -1,0 +1,100 @@
+[
+  {
+    "capability": "code",
+    "source": "Fresh-Teacher/fresh-teacher.github.io@da3ad00",
+    "outcome": "Restore original React/TanStack application",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "schema",
+    "source": "Fresh-Teacher/fresh-teacher.github.io@da3ad00",
+    "outcome": "No application database detected",
+    "status": "not-applicable",
+    "next_action": null
+  },
+  {
+    "capability": "records",
+    "source": "Fresh-Teacher/fresh-teacher.github.io@da3ad00",
+    "outcome": "Static catalogs and remote public document catalog preserved",
+    "status": "preserved",
+    "next_action": null
+  },
+  {
+    "capability": "auth identities",
+    "source": "Fresh-Teacher/fresh-teacher.github.io@da3ad00",
+    "outcome": "No user authentication detected",
+    "status": "not-applicable",
+    "next_action": null
+  },
+  {
+    "capability": "authorization",
+    "source": "Fresh-Teacher/fresh-teacher.github.io@da3ad00",
+    "outcome": "Public educational library, no access roles detected",
+    "status": "not-applicable",
+    "next_action": null
+  },
+  {
+    "capability": "uploaded file bytes",
+    "source": "Fresh-Teacher/fresh-teacher.github.io@da3ad00",
+    "outcome": "Transfer original media pointers to this project",
+    "status": "verified",
+    "next_action": null
+  },
+  {
+    "capability": "external providers",
+    "source": "Fresh-Teacher/fresh-teacher.github.io@da3ad00",
+    "outcome": "Preserve GitHub document repositories, PDF/Office readers, WhatsApp, and AdSense",
+    "status": "preserved",
+    "next_action": "AdSense delivery requires published-domain eligibility; PDF flipbook and all remote documents not individually checked."
+  },
+  {
+    "capability": "public endpoints",
+    "source": "Fresh-Teacher/fresh-teacher.github.io@da3ad00",
+    "outcome": "Preserve sitemap.xml",
+    "status": "preserved",
+    "next_action": null
+  },
+  {
+    "capability": "callbacks",
+    "source": "Fresh-Teacher/fresh-teacher.github.io@da3ad00",
+    "outcome": "No OAuth callbacks detected",
+    "status": "not-applicable",
+    "next_action": null
+  },
+  {
+    "capability": "webhooks",
+    "source": "Fresh-Teacher/fresh-teacher.github.io@da3ad00",
+    "outcome": "No webhooks detected",
+    "status": "not-applicable",
+    "next_action": null
+  },
+  {
+    "capability": "schedules",
+    "source": "Fresh-Teacher/fresh-teacher.github.io@da3ad00",
+    "outcome": "No app schedules detected",
+    "status": "not-applicable",
+    "next_action": null
+  },
+  {
+    "capability": "secrets",
+    "source": "Fresh-Teacher/fresh-teacher.github.io@da3ad00",
+    "outcome": "No private application credentials detected",
+    "status": "not-applicable",
+    "next_action": null
+  },
+  {
+    "capability": "cutover",
+    "source": "Fresh-Teacher/fresh-teacher.github.io@da3ad00",
+    "outcome": "Publishing not requested",
+    "status": "not-applicable",
+    "next_action": null
+  },
+  {
+    "capability": "verification",
+    "source": "Fresh-Teacher/fresh-teacher.github.io@da3ad00",
+    "outcome": "Desktop and 360x575 phone pages, animated door, nested navigation, 11,054-result Mathematics search, 124-document Baby notes page, document detail, Office embed, return to search and chat checked; 139 targeted behavior tests passed.",
+    "status": "verified-representative",
+    "next_action": "Third-party ad delivery and every catalog document not individually verified."
+  }
+]

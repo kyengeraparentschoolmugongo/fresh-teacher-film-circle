@@ -1,0 +1,138 @@
+[
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "trigger": "Open library",
+    "expected": "Door opens and shelves visible",
+    "status": "passed",
+    "screenshot": "source-home-desktop-opened.png"
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "trigger": "Search the library",
+    "expected": "Search dialog with controls",
+    "status": "passed",
+    "screenshot": "source-home-desktop-search.png"
+  },
+  {
+    "route": "/about",
+    "viewport": "desktop",
+    "trigger": "Search the library",
+    "expected": "Search dialog with controls",
+    "status": "passed",
+    "screenshot": "source-about-desktop-search.png"
+  },
+  {
+    "route": "/disclaimer",
+    "viewport": "desktop",
+    "trigger": "Search the library",
+    "expected": "Search dialog with controls",
+    "status": "passed",
+    "screenshot": "source-disclaimer-desktop-search.png"
+  },
+  {
+    "route": "/terms",
+    "viewport": "desktop",
+    "trigger": "Search the library",
+    "expected": "Search dialog with controls",
+    "status": "passed",
+    "screenshot": "source-terms-desktop-search.png"
+  },
+  {
+    "route": "/privacy",
+    "viewport": "desktop",
+    "trigger": "Search the library",
+    "expected": "Search dialog with controls",
+    "status": "passed",
+    "screenshot": "source-privacy-desktop-search.png"
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "trigger": "Open library",
+    "expected": "Door opens and shelves visible",
+    "status": "passed",
+    "screenshot": "source-home-phone-opened.png"
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "trigger": "Search the library",
+    "expected": "Search dialog with controls",
+    "status": "passed",
+    "screenshot": "source-home-phone-search.png"
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "trigger": "Toggle class menu / Close class menu",
+    "expected": "Navigation opens and closes",
+    "status": "passed",
+    "screenshot": "source-home-phone-menu.png"
+  },
+  {
+    "route": "/about",
+    "viewport": "phone",
+    "trigger": "Search the library",
+    "expected": "Search dialog with controls",
+    "status": "passed",
+    "screenshot": "source-about-phone-search.png"
+  },
+  {
+    "route": "/about",
+    "viewport": "phone",
+    "trigger": "Toggle class menu / Close class menu",
+    "expected": "Navigation opens and closes",
+    "status": "passed",
+    "screenshot": "source-about-phone-menu.png"
+  },
+  {
+    "route": "/disclaimer",
+    "viewport": "phone",
+    "trigger": "Search the library",
+    "expected": "Search dialog with controls",
+    "status": "passed",
+    "screenshot": "source-disclaimer-phone-search.png"
+  },
+  {
+    "route": "/disclaimer",
+    "viewport": "phone",
+    "trigger": "Toggle class menu / Close class menu",
+    "expected": "Navigation opens and closes",
+    "status": "passed",
+    "screenshot": "source-disclaimer-phone-menu.png"
+  },
+  {
+    "route": "/terms",
+    "viewport": "phone",
+    "trigger": "Search the library",
+    "expected": "Search dialog with controls",
+    "status": "passed",
+    "screenshot": "source-terms-phone-search.png"
+  },
+  {
+    "route": "/terms",
+    "viewport": "phone",
+    "trigger": "Toggle class menu / Close class menu",
+    "expected": "Navigation opens and closes",
+    "status": "passed",
+    "screenshot": "source-terms-phone-menu.png"
+  },
+  {
+    "route": "/privacy",
+    "viewport": "phone",
+    "trigger": "Search the library",
+    "expected": "Search dialog with controls",
+    "status": "passed",
+    "screenshot": "source-privacy-phone-search.png"
+  },
+  {
+    "route": "/privacy",
+    "viewport": "phone",
+    "trigger": "Toggle class menu / Close class menu",
+    "expected": "Navigation opens and closes",
+    "status": "passed",
+    "screenshot": "source-privacy-phone-menu.png"
+  }
+]

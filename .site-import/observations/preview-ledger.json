@@ -1,0 +1,99 @@
+[
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "trigger": "page, wheel bottom/top, search popup next step, nested nursery/baby/lesson-notes menu",
+    "status": "passed",
+    "screenshot": "preview-home-desktop.png"
+  },
+  {
+    "route": "/about",
+    "viewport": "desktop",
+    "trigger": "page, wheel bottom/top, search popup next step, nested nursery/baby/lesson-notes menu",
+    "status": "passed",
+    "screenshot": "preview-about-desktop.png"
+  },
+  {
+    "route": "/disclaimer",
+    "viewport": "desktop",
+    "trigger": "page, wheel bottom/top, search popup next step, nested nursery/baby/lesson-notes menu",
+    "status": "passed",
+    "screenshot": "preview-disclaimer-desktop.png"
+  },
+  {
+    "route": "/terms",
+    "viewport": "desktop",
+    "trigger": "page, wheel bottom/top, search popup next step, nested nursery/baby/lesson-notes menu",
+    "status": "passed",
+    "screenshot": "preview-terms-desktop.png"
+  },
+  {
+    "route": "/privacy",
+    "viewport": "desktop",
+    "trigger": "page, wheel bottom/top, search popup next step, nested nursery/baby/lesson-notes menu",
+    "status": "passed",
+    "screenshot": "preview-privacy-desktop.png"
+  },
+  {
+    "route": "/cookies",
+    "viewport": "desktop",
+    "trigger": "page, wheel bottom/top, search popup next step, nested nursery/baby/lesson-notes menu",
+    "status": "passed",
+    "screenshot": "preview-cookies-desktop.png"
+  },
+  {
+    "route": "/ \u2192 /baby.html \u2192 /BabyAllLessonNotes.html \u2192 /search \u2192 /doc",
+    "viewport": "desktop",
+    "trigger": "Open class, expand lesson notes, search Mathematics, view all, open document",
+    "status": "passed",
+    "destination": "http://localhost:8080/doc/b7767ffd92c1eb83-mathemathics?source=%2Fsearch&query=Mathematics&page=1&type=all&subject=all&year=all&term=all&kind=all&size=all&sort=source&layout=grid",
+    "screenshot": "preview-flow-desktop-document.png"
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "trigger": "page, wheel bottom/top, search popup next step, nested nursery/baby/lesson-notes menu",
+    "status": "passed",
+    "screenshot": "preview-home-phone.png"
+  },
+  {
+    "route": "/about",
+    "viewport": "phone",
+    "trigger": "page, wheel bottom/top, search popup next step, nested nursery/baby/lesson-notes menu",
+    "status": "passed",
+    "screenshot": "preview-about-phone.png"
+  },
+  {
+    "route": "/disclaimer",
+    "viewport": "phone",
+    "trigger": "page, wheel bottom/top, search popup next step, nested nursery/baby/lesson-notes menu",
+    "status": "passed",
+    "screenshot": "preview-disclaimer-phone.png"
+  },
+  {
+    "route": "/terms",
+    "viewport": "phone",
+    "trigger": "page, wheel bottom/top, search popup next step, nested nursery/baby/lesson-notes menu",
+    "status": "passed",
+    "screenshot": "preview-terms-phone.png"
+  },
+  {
+    "route": "/privacy",
+    "viewport": "phone",
+    "trigger": "page, wheel bottom/top, search popup next step, nested nursery/baby/lesson-notes menu",
+    "status": "passed",
+    "screenshot": "preview-privacy-phone.png"
+  },
+  {
+    "route": "/cookies",
+    "viewport": "phone",
+    "trigger": "page, wheel bottom/top, search popup next step, nested nursery/baby/lesson-notes menu",
+    "status": "passed",
+    "screenshot": "preview-cookies-phone.png"
+  },
+  {
+    "viewport": "phone",
+    "status": "failed",
+    "reason": "Locator.inner_text: Error: strict mode violation: locator(\"main\") resolved to 2 elements:\n    1) <main class=\"library-content\" data-tsd-source=\"/src/components/library-shell.tsx:90:5\">\u2026</main> aka get_by_role(\"main\").first\n    2) <main class=\"document-detail\" data-tsd-source=\"/src/components/document-detail.tsx:32:10\">\u2026</main> aka get_by_text(\"Back to search resultsMathemathicsDownload ShareOpen\")\n\nCall log:\n  - waiting for locator(\"main\")\n"
+  }
+]

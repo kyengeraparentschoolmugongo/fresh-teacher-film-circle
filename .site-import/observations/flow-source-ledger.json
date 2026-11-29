@@ -1,0 +1,46 @@
+[
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "trigger": "Nursery Section / Baby Class",
+    "status": "passed",
+    "expected": "Nested original class resources",
+    "screenshot": "source-flow-desktop-baby-menu.png"
+  },
+  {
+    "route": "/",
+    "viewport": "desktop",
+    "trigger": "Quick search Mathematics / View all",
+    "status": "passed",
+    "expected": "Matching documents and /search?query=Mathematics",
+    "destination": "https://fresh-teacher.github.io/search?query=Mathematics&page=1&sort=source&type=all&layout=grid",
+    "screenshot": "source-flow-desktop-full-search.png"
+  },
+  {
+    "viewport": "desktop",
+    "status": "blocked",
+    "reason": "Locator.wait_for: Timeout 60000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"heading\").first to be visible\n    122 \u00d7 locator resolved to hidden <h3 class=\"box-title m-b-0\"></h3>\n"
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "trigger": "Nursery Section / Baby Class",
+    "status": "passed",
+    "expected": "Nested original class resources",
+    "screenshot": "source-flow-phone-baby-menu.png"
+  },
+  {
+    "route": "/",
+    "viewport": "phone",
+    "trigger": "Quick search Mathematics / View all",
+    "status": "passed",
+    "expected": "Matching documents and /search?query=Mathematics",
+    "destination": "https://fresh-teacher.github.io/search?query=Mathematics&page=1&sort=source&type=all&layout=grid",
+    "screenshot": "source-flow-phone-full-search.png"
+  },
+  {
+    "viewport": "phone",
+    "status": "blocked",
+    "reason": "Locator.wait_for: Timeout 60000ms exceeded.\nCall log:\n  - waiting for get_by_role(\"heading\").first to be visible\n    122 \u00d7 locator resolved to hidden <h3 class=\"box-title m-b-0\"></h3>\n"
+  }
+]

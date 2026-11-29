@@ -1,0 +1,38 @@
+[
+  {
+    "origin": "source",
+    "route": "/doc/b7767ffd92c1eb83-mathemathics",
+    "viewport": "desktop",
+    "status": "passed",
+    "trigger": "Open document from search",
+    "expected": "Document title and reader controls",
+    "screenshot": "source-reader-desktop.png"
+  },
+  {
+    "origin": "source",
+    "route": "/doc/b7767ffd92c1eb83-mathemathics",
+    "viewport": "phone",
+    "status": "passed",
+    "trigger": "Open document from search",
+    "expected": "Document title and reader controls",
+    "screenshot": "source-reader-phone.png"
+  },
+  {
+    "origin": "preview",
+    "route": "/doc/b7767ffd92c1eb83-mathemathics",
+    "viewport": "desktop",
+    "status": "passed",
+    "trigger": "Open document from search",
+    "expected": "Document title and reader controls",
+    "screenshot": "preview-reader-desktop.png"
+  },
+  {
+    "origin": "preview",
+    "route": "/doc/b7767ffd92c1eb83-mathemathics",
+    "viewport": "phone",
+    "status": "passed",
+    "trigger": "Open document from search",
+    "expected": "Document title and reader controls",
+    "screenshot": "preview-reader-phone.png"
+  }
+]
