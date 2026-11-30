@@ -15,8 +15,8 @@ const movie = {
 const thumbnail = "https://upload.wikimedia.org/wikipedia/en/f/f3/Pacific_Rim_FilmPoster.jpeg";
 
 describe("Catalog thumbnails", () => {
-  it("adds a thumbnail field to all 1099 existing records", () => {
-    expect(catalog).toHaveLength(1099);
+  it("retains thumbnail fields as the local catalog grows", () => {
+    expect(catalog.length).toBeGreaterThanOrEqual(1099);
     expect(catalog.every((entry) => Object.hasOwn(entry, "thumbnail"))).toBe(true);
   });
   it("matches Pacific Rim artwork by title and year", () => {

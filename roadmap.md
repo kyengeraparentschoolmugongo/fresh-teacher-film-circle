@@ -1,5 +1,7 @@
 # App import
 
+- [ ] Crawl only the Luganda category through its final page, export review JSON, merge exact movie links into the local catalog, and verify search/playback lookup.
+
 - [x] Add FreshFlix fuzzy local search, instant quick-search suggestions, recent/popular chips, and VJ-aware grouped results; verify desktop and mobile flows.
 
 - [ ] Add missing-trailer YouTube search and movie request choices with prefilled email/WhatsApp messages and phone calling; verify both flows.
